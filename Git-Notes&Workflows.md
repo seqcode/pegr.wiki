@@ -33,6 +33,7 @@
     Note: There are many ways to do that such as rebase and merge, but this might be the easiest way.
 
 8. Finally, some notes to take into account:
+	* It is usually better to make small commits (for each sub-feature or change)instead of one that includes all, to make it easier to revert or roll back
 	* use the imperative present tense in your commit messages or pull request titles.
 	* Detailed description/documentation of your changes is always appreciated.
 	* Use GitHub @mention system, if you need a specific reviewer or if you need to draw someone’s attention to a specific issue in your comments/messages.
