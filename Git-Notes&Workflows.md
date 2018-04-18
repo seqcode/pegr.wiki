@@ -12,7 +12,7 @@
 
 4. If the pull is successful, then commit your changes to your branch:
 
-			`git add [filename or ‘.' to add all]`
+			`git add [filename or ‘. -u' to add all tracked files]`
 
 			`git commit`
 
