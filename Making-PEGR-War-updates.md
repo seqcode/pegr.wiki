@@ -17,7 +17,7 @@
 
 Vmhost | URL | Purpose
 --- | --- | ---
-*Shaunline* | _`shaunline.vmhost.psu.edu`_ | *Testing*    :zap:
+*Shaunline* | _`shaunline.vmhost.psu.edu`_ | *Development*    :zap:
 *Francline* | _`francline.vmhost.psu.edu`_ | *Production* :fire:
 
 * Take a snapshot of the server to which you will deploy your war file.
