@@ -24,7 +24,7 @@ Vmhost | URL | Purpose
 * Go to [https://self-service.vmhost.psu.edu/#/](https://self-service.vmhost.psu.edu/#/) and take a snapshot.
 
 :exclamation:  Make sure you provide relevant name and description before making the snapshot.
-* The snapshot name is better to be in the format of: Year_month_day_HourMinute.pegr.war
+* The snapshot name is better to be in the format of: Year_month_day_HourMinute_pegr.war
 
 * Copy the _**war** file_ from your local machine to the vmhost using the `scp` command.
 ```bash
@@ -45,7 +45,7 @@ Vmhost | URL | Purpose
 * Move the previous war file into **WAR_ARCHIVE**
 ```shell
    cd /usr/local/pegr/
-   sudo mv pegr.war WAR_ARCHIVE/<YY_MM_DD_HourMinute>pegr.war
+   sudo mv pegr.war WAR_ARCHIVE/<YY_MM_DD_HourMinute>_pegr.war
 ```
 
 * Copy the **latest war** file to pegr folder.
