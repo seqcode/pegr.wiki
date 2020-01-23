@@ -24,7 +24,7 @@ Vmhost | URL | Purpose
 * Go to [https://self-service.vmhost.psu.edu/#/](https://self-service.vmhost.psu.edu/#/) and take a snapshot.
 
 :exclamation:  Make sure you provide relevant name and description before making the snapshot.
-* The snapshot name is better to be in the format of: Year_month_day_HourMinute_pegr.war
+* The snapshot name can be in the format of: YY_MM_DD_HourMinute_<your_name>
 
 * Copy the _**war** file_ from your local machine to the vmhost using the `scp` command.
 ```bash
@@ -64,11 +64,14 @@ Vmhost | URL | Purpose
 ```
 
 :exclamation: Currently PEGR has been tested for:
+
 Grails 3.3.10
+
 Groovy 2.7.14
+
 Java Zulu 8.36.0.1
 
-. The PEGR server and *.war file is generated and tested on Mac OS and is deployed on CentOS 7.0
+. The PEGR server  and *.war file is generated and tested on Mac OS and is deployed on CentOS 7.0
 
 
  
