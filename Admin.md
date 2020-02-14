@@ -1,0 +1,1 @@
+Only users with "ADMIN" role can see and access the "Admin" tab.
