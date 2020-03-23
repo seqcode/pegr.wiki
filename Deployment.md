@@ -74,7 +74,7 @@ Web Access
 5. start pegr 
 ```
     sudo systemctl daemon-reload # only needed for the first time
-    sudo systemctl enable pegr  # only needed for the first time  
+    sudo systemctl enable pegr   # only needed for the first time  
     sudo systemctl start pegr
 ```
 
