@@ -72,9 +72,11 @@ Web Access
 ```
 
 5. start pegr 
-    sudo systemctl daemon-reload
-    sudo systemctl enable pegr
+```
+    sudo systemctl daemon-reload # only needed for the first time
+    sudo systemctl enable pegr.  # only needed for the first time  
     sudo systemctl start pegr
+```
 
 6. check the logs
     sudo journalctl -u pegr
