@@ -63,7 +63,20 @@ $ sudo dnf install java-1.8.0-openjdk-devel
 
 ## 6- Copy xlsx2csv from old server to usr/bin
 
-## 7-create a directory for pegr
+## 7-create a directory for pegr and for default page
+
+$ mkdir -p usr/local/pegr/
+
+$ mkdir -p var/www/hostname_abbreviation/html
+
+$ mkdir -p usr/local/pegr/files
+
+$ cp index.html var/www/hostname_abbreviation/html
+
+$ cp pegr-config.properties usr/local/pegr/
+
+$ cp pegr.war usr/local/pegr/
+
 
 
 
