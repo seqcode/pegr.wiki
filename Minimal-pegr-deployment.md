@@ -29,9 +29,9 @@
 
 **Edit:** DocumentRoot _"/var/www/desired_hostname_abbreviation/html"_
 
-**Edit below the line # Further relax access to the default document root:** _<Directory "/var/www/desired_hostname_abbreviation/html">_
+**Edit below the commented line, #Further relax access to the default document root:** _<Directory "/var/www/desired_hostname_abbreviation/html">_
 
-### 3-Install Mariadb 
+### 3-Install Mariadb 10.3
 
  `$ sudo dnf install mariadb-server`
 
@@ -41,7 +41,7 @@
 
  `$ sudo mysql_secure_installation`
 
-### 4- Import database and create user in MariaDb
+### 4- Import database and create user in Mariadb
 
 #### On the old server: 
 `$ mysqldump -u username -p pegr > pegr_timeStamp.sql`
