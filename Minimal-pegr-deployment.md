@@ -85,7 +85,8 @@
 
 `grails.serverURL=http://hostname_IP_Address/pegr`
 
-
+### 9- run pegr
+`sudo java -Dserver.port=8081 -Dhttp.proxyPort=80 -Dgrails.env=prod -jar /usr/local/pegr/pegr.war`
 
 
 
