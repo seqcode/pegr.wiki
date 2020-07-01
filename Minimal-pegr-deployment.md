@@ -65,7 +65,7 @@
 
 `$ cp xlsx2csv usr/bin/`
 
-### 7-create a directory for pegr and for homepage of pegr
+### 7- Create a directory for pegr and for homepage of pegr
 
 `$ mkdir -p usr/local/pegr/`
 
@@ -85,7 +85,7 @@
 
 `grails.serverURL=http://hostname_IP_Address/pegr`
 
-### 9- run pegr
+### 9- Run pegr
 `sudo java -Dserver.port=8081 -Dhttp.proxyPort=80 -Dgrails.env=prod -jar /usr/local/pegr/pegr.war`
 
 
