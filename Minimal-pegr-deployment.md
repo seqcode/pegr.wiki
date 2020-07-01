@@ -1,10 +1,10 @@
-# Deploy minimal pegr on CentOS 8
-* no two-step authentication 
+## Deploy minimal pegr on CentOS 8
 * no SSL certificate
+* no two-step authentication
 * no communication with Next Generation Sequencer
 * no communication with Galaxy
 
-## 1- Install apache and check it is working
+### 1- Install apache and check it is working
 
 $ sudo dnf install httpd
 
@@ -19,7 +19,7 @@ $ sudo systemctl status httpd
 
 ** open a browse and type (http://IP_address) to make sure default page of apache is showing up.
 
-## 2- Update apache configuration
+### 2- Update apache configuration
 
 $ sudo vi /etc/httpd/conf/httpd.conf
 
@@ -31,7 +31,7 @@ $ sudo vi /etc/httpd/conf/httpd.conf
 
 **Edit below the line # Further relax access to the default document root:** _<Directory "/var/www/computer_name/html">_
 
-## 3-Install Mariadb 
+### 3-Install Mariadb 
 
  $ sudo dnf install mariadb-server
 
@@ -41,12 +41,12 @@ $ sudo vi /etc/httpd/conf/httpd.conf
 
  $ sudo mysql_secure_installation
 
-## 4- Import database and create user in MariaDb
+### 4- Import database and create user in MariaDb
 
-### On the old server: 
+#### On the old server: 
 $ mysqldump -u username -p pegr > pegr_timeStamp.sql
 
-### on the new server:
+#### on the new server:
 
 $ mysql -u root -p
 
@@ -54,16 +54,18 @@ $ CREATE DATABASE pegr;
 
 $ mysql -u root -p pegr < pegr_timeStamp.sql
 
-$ CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'your_password';
+$ CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';
 
 $ GRANT ALL PRIVILEGES ON * . * TO 'pegr'@'localhost';
 
-## 5- Install Java8 
+### 5- Install Java8 
 $ sudo dnf install java-1.8.0-openjdk-devel
 
-## 6- Copy xlsx2csv from old server to usr/bin
+### 6- Copy xlsx2csv from old server to usr/bin
 
-## 7-create a directory for pegr and for default page
+$ cp xlsx2csv usr/bin/
+
+### 7-create a directory for pegr and for homepage of pegr
 
 $ mkdir -p usr/local/pegr/
 
@@ -77,6 +79,13 @@ $ cp pegr-config.properties usr/local/pegr/
 
 $ cp pegr.war usr/local/pegr/
 
+### 8- Update the configuration file for pegr
+
+dataSource.username= pegr
+
+dataSource.password= database_password
+
+grails.serverURL=http://hostname_IP_Address/pegr
 
 
 
