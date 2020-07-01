@@ -6,86 +6,84 @@
 
 ### 1- Install apache and check it is working
 
-$ sudo dnf install httpd
+`$ sudo dnf install httpd`
 
-$ sudo firewall-cmd --zone=public --permanent --add-port 80/tcp
+`$ sudo firewall-cmd --zone=public --permanent --add-port 80/tcp`
 
-$ sudo firewall-cmd --reload
+`$ sudo firewall-cmd --reload`
 
-$ sudo systemctl start httpd
+`$ sudo systemctl start httpd`
 
-$ sudo systemctl status httpd
+`$ sudo systemctl status httpd`
 
 
 ** open a browse and type (http://IP_address) to make sure default page of apache is showing up.
 
 ### 2- Update apache configuration
 
-$ sudo vi /etc/httpd/conf/httpd.conf
+`$ sudo vi /etc/httpd/conf/httpd.conf`
 
 **Add to the bottom of httpd.conf file:** _ProxyPass /pegr http://localhost:8081/pegr_
 
 **Add to the bottom of  httpd.conffile:** _ProxyPassReverse /pegr http://localhost:8081/pegr_
 
-**Edit:** DocumentRoot _"/var/www/computer_name/html"_
+**Edit:** DocumentRoot _"/var/www/desired_hostname_abbreviation/html"_
 
-**Edit below the line # Further relax access to the default document root:** _<Directory "/var/www/computer_name/html">_
+**Edit below the line # Further relax access to the default document root:** _<Directory "/var/www/desired_hostname_abbreviation/html">_
 
 ### 3-Install Mariadb 
 
- $ sudo dnf install mariadb-server
+ `$ sudo dnf install mariadb-server`
 
- $ sudo systemctl start mariadb
+ `$ sudo systemctl start mariadb`
 
- $ sudo systemctl status mariadb
+ `$ sudo systemctl status mariadb`
 
- $ sudo mysql_secure_installation
+ `$ sudo mysql_secure_installation`
 
 ### 4- Import database and create user in MariaDb
 
 #### On the old server: 
-$ mysqldump -u username -p pegr > pegr_timeStamp.sql
+`$ mysqldump -u username -p pegr > pegr_timeStamp.sql`
 
 #### on the new server:
 
-$ mysql -u root -p
+`$ mysql -u root -p`
 
-$ CREATE DATABASE pegr;
+`$ CREATE DATABASE pegr;`
 
-$ mysql -u root -p pegr < pegr_timeStamp.sql
+`$ mysql -u root -p pegr < pegr_timeStamp.sql`
 
-$ CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';
+`$ CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';`
 
-$ GRANT ALL PRIVILEGES ON * . * TO 'pegr'@'localhost';
+`$ GRANT ALL PRIVILEGES ON * . * TO 'pegr'@'localhost';`
 
 ### 5- Install Java8 
-$ sudo dnf install java-1.8.0-openjdk-devel
+`$ sudo dnf install java-1.8.0-openjdk-devel`
 
 ### 6- Copy xlsx2csv from old server to usr/bin
 
-$ cp xlsx2csv usr/bin/
+`$ cp xlsx2csv usr/bin/`
 
 ### 7-create a directory for pegr and for homepage of pegr
 
-$ mkdir -p usr/local/pegr/
+`$ mkdir -p usr/local/pegr/`
 
-$ mkdir -p var/www/hostname_abbreviation/html
+`$ mkdir -p var/www/hostname_abbreviation/html`
 
-$ mkdir -p usr/local/pegr/files
+`$ mkdir -p usr/local/pegr/files`
 
-$ cp index.html var/www/hostname_abbreviation/html
+`$ cp index.html var/www/desired_hostname_abbreviation/html`
 
-$ cp pegr-config.properties usr/local/pegr/
+`$ cp pegr-config.properties usr/local/pegr/`
 
-$ cp pegr.war usr/local/pegr/
+`$ cp pegr.war usr/local/pegr/`
 
 ### 8- Update the configuration file for pegr
 
-dataSource.username= pegr
+`dataSource.password= database_password`
 
-dataSource.password= database_password
-
-grails.serverURL=http://hostname_IP_Address/pegr
+`grails.serverURL=http://hostname_IP_Address/pegr`
 
 
 
