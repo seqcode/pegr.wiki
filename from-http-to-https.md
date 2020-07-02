@@ -10,7 +10,7 @@ steps to use SSL in pegr deployment on CentOS8
  
 **It should show:** _ssl_module (shared)_
 
-### 2- Open TCP port 442 to allow https connection
+### 2- Open TCP port 443 to allow https connection
 
 `firewall-cmd --zone=public --permanent --add-service=https`
 
