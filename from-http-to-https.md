@@ -47,3 +47,7 @@ _ProxyPreserveHost On_
 _ProxyPass /pegr http://localhost:8081/pegr_
 
 _ProxyPassReverse /pegr http://localhost:8081/pegr_
+
+### 7-Restart apache
+
+sudo systemctl restart httpd
