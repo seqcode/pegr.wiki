@@ -1,13 +1,18 @@
+# Update Shibboleth config
+
+In file /etc/shibboleth/shibboleth2.xml, add `attributePrefix="AJP_"` to `ApplicationDefaults`.
+
+
 # Config Apache server
 
-/etc/httpd/conf/httpd.conf
+Update file /etc/httpd/conf/httpd.conf
 ```
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
 ```
 
-/etc/httpd/conf.d/ssl.conf
+Update file /etc/httpd/conf.d/ssl.conf
 ```
 <VirtualHost _default_:443>
 …
