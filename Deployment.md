@@ -23,8 +23,6 @@ http://tomcat.apache.org/tomcat-7.0-doc/proxy-howto.html
 
 ```
 LoadModule proxy_module  {path-to-modules}/mod_proxy.so
-ProxyPass         /myapp  http://localhost:8081/myapp
-ProxyPassReverse  /myapp  http://localhost:8081/myapp
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
