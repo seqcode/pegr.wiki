@@ -77,7 +77,7 @@
 
 `$ cp pegr-config.properties usr/local/pegr/`
 
-`$ cp pegr.war usr/local/pegr/`
+`$ cp pegr.war /usr/local/pegr/`
 
 ### 8- Update the configuration file for pegr
 
