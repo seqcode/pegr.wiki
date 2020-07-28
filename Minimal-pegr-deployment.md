@@ -19,7 +19,7 @@
 
 ** open a browse and type (http://IP_address) to make sure default page of apache is showing up.
 
-### 2- Update apache configuration
+### 2- Update apache configuration (set homepage for pegr and pass requests from httpd to pegr and from pegr to httpd)
 
 `$ sudo vi /etc/httpd/conf/httpd.conf`
 
