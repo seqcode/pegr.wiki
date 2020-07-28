@@ -63,15 +63,15 @@
 
 ### 6- Copy xlsx2csv from old server to /usr/bin in the new server
 
-`$ cp xlsx2csv /usr/bin/`
+`$ sudo cp xlsx2csv /usr/bin/`
 
 ### 7- Create a directory for pegr and for homepage of pegr
 
-`$ mkdir -p usr/local/pegr/`
+`$ sudo mkdir -p /usr/local/pegr/`
 
-`$ mkdir -p var/www/hostname_abbreviation/html`
+`$ sudo mkdir -p /var/www/hostname_abbreviation/html`
 
-`$ mkdir -p usr/local/pegr/files`
+`$ sudo mkdir -p /usr/local/pegr/files`
 
 `$ cp index.html var/www/desired_hostname_abbreviation/html`
 
