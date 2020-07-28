@@ -61,7 +61,7 @@
 ### 5- Install Java8 
 `$ sudo dnf install java-1.8.0-openjdk-devel`
 
-### 6- Copy xlsx2csv from old server to usr/bin
+### 6- Copy xlsx2csv from old server to /usr/bin in the new server
 
 `$ cp xlsx2csv usr/bin/`
 
