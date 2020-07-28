@@ -63,7 +63,7 @@
 
 ### 6- Copy xlsx2csv from old server to /usr/bin in the new server
 
-`$ cp xlsx2csv usr/bin/`
+`$ cp xlsx2csv /usr/bin/`
 
 ### 7- Create a directory for pegr and for homepage of pegr
 
