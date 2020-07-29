@@ -31,6 +31,10 @@
 
 **Edit below the commented line, #Further relax access to the default document root:** _<Directory "/var/www/desired_hostname_abbreviation/html">_
 
+**Reload Apache:** `$ sudo systemctl reload httpd`
+
+**Restart Apache:** `$ sudo systemctl restart httpd`
+
 ### 3-Install Mariadb 10.3
 
  `$ sudo dnf install mariadb-server`
