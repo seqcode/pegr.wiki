@@ -22,11 +22,11 @@ steps to use SSL in pegr deployment on CentOS8
 
 ### 4- send server.csr file, generated in step 3, to an agent to get a certificate file (server.cer) and copy that to /etc/pki/tls/certs/
 
-### 5- Update SSL configuration file to provide SSL key and certificate addresses:
+### 5- Update SSL configuration file (/etc/httpd/conf.d/ssl.conf) to provide SSL key and certificate addresses:
 
 **Edit:** 
 
-_SSLCertificateFile /etc/pki/tls/certs/server.cer_
+_SSLCertificateFile /etc/pki/tls/certs/myserver.cer_
 
 _SSLCertificateKeyFile /etc/pki/tls/private/myserver.key_
 
