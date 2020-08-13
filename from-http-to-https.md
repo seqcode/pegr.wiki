@@ -30,7 +30,7 @@ _SSLCertificateFile /etc/pki/tls/certs/myserver.cer_
 
 _SSLCertificateKeyFile /etc/pki/tls/private/myserver.key_
 
-### 6- Update SSL configuration file for server name, alias name and port redirecting
+### 6- Update SSL configuration file for server name, alias name and proxy requests
 
 **Edit:**
 
@@ -44,10 +44,17 @@ _ProxyRequests Off_
 
 _ProxyPreserveHost On_
 
-_ProxyPass /pegr http://localhost:8081/pegr_
 
-_ProxyPassReverse /pegr http://localhost:8081/pegr_
+### 6- Update Apache configuration file (/etc/httpd/conf/httpd.conf) to redirect http requests to https
 
-### 7-Restart apache
+**Add to the end of the file:**
+
+_RewriteEngine On_
+
+_RewriteCond %{HTTPS} !=on_
+
+_RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]_
+
+### 8-Restart apache
 
 sudo systemctl restart httpd
