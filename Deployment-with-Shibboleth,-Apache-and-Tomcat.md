@@ -100,6 +100,8 @@ $ sudo systemctl daemon-reload
 # Deploy PEGR
 Create folder /usr/local/pegr and put pegr-config.properties and .ssh files here.
 
+Create folder /usr/local/pegr/files and put file QueueTemplate.xlsx here.
+
 Remember to update the file pegr-config.properties, e.g. cosign url and afterLogoutUrl.
 
 Allow tomcat to access the folder
