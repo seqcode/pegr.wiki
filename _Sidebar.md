@@ -28,12 +28,12 @@ https://github.com/seqcode/pegr/wiki/Sample-submission-form
 
 https://github.com/seqcode/pegr/wiki/Deployment-with-Shibboleth,-Apache-and-Tomcat
 
-[Deployment]()
+[Deployment](https://github.com/seqcode/pegr/wiki/Deployment)
 > Prerequisite
 
 > Configure Tomcat
 
-> > Deploy with stand alone Tomcat
+> > [Deploy with stand alone Tomcat](https://github.com/seqcode/pegr/wiki/Deployment#Deploy with stand alone Tomcat)
 
 > > Deploy with embedded Tomcat
 
