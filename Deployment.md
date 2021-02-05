@@ -18,25 +18,52 @@ The deployment of PEGR generally follows the following steps.
 
 3. [Configure Single Sign-On, e.g Shibboleth](#Configure-Single-Sign-on)
 
-
-
-
-
+The following instructions are based on CentOS 8, but deployment on other Linux systems should be very similar.
 
 
 # Prerequisite: 
 
-Install MariaDB, JDK and small packages. A tested stack of versions is listed below.
+Install MariaDB, JDK and small packages. Note that although Groovy and Grails are used to develop PEGR, they are not required on production server. A tested stack of versions is listed below.
 
 * MariaDB 10.4.6
 * OpenJDK 1.8.0_212
 * xlsx2csv 0.7.2
 
-Note that although Groovy and Grails are used to develop PEGR, they are not required on production server.
+
+### Install Maria DB
+
+`$ sudo dnf install mariadb-server`
+
+ `$ sudo systemctl start mariadb`
+
+ `$ sudo systemctl status mariadb`
+
+ `$ sudo mysql_secure_installation`
+
+### 4- Import database and create user in Mariadb
+
+#### On the old server: 
+`$ mysqldump -u username -p pegr > pegr_timeStamp.sql`
+
+#### on the new server:
+
+`$ mysql -u root -p`
+
+`$ CREATE DATABASE pegr;`
+
+`$ mysql -u root -p pegr < pegr_timeStamp.sql`
+
+`$ CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';`
+
+`$ GRANT ALL PRIVILEGES ON * . * TO 'pegr'@'localhost';`
 
 
+### Install Java8
+
+`$ sudo dnf install java-1.8.0-openjdk-devel`
 
 
+### Copy xlsx2csv from old server to /usr/bin in the new server
 
 
 # Configure Tomcat 
@@ -174,9 +201,25 @@ start pegr
 
 # Configure Apache 
 
-   a) proxy pass to Tomcat
+### a) Install apache and check it is working
 
-   b) SSL configuration and enable https
+`$ sudo dnf install httpd`
+
+`$ sudo firewall-cmd --zone=public --permanent --add-port 80/tcp`
+
+`$ sudo firewall-cmd --reload`
+
+`$ sudo systemctl start httpd`
+
+`$ sudo systemctl status httpd`
+
+
+** open a browse and type (http://IP_address) to make sure default page of apache is showing up.
+
+
+   b) proxy pass to Tomcat
+
+   c) SSL configuration and enable https
 
 ### 1- Install mode_ssl and check if it working with apache
 
