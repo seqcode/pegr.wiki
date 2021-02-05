@@ -12,18 +12,21 @@ Configuration files within PEGR are located in the folder pegr/grails-app/conf. 
   dataSource.url=
   dataSource.username=
   dataSource.password=
-  walle.host=
-  walle.username=
-  walle.port=
-  walle.root=
-  walle.keyfile=
+  ngsRepo.host=
+  ngsRepo.username=
+  ngsRepo.port=
+  ngsRepo.root=
+  ngsRepo.keyfile=
   filesroot=
   grails.mail.host=
   grails.mail.port=
   grails.mail.username=
   grails.mail.password=
-  cosign=
+  sso.url=
+  sso.type=
+  sso.principle=
   grails.plugin.springsecurity.logout.afterLogoutUrl=
+  tomcat.version=
 ```
 
 6. log messages. The settings for log messages are in the file grails-app/conf/logback.groovy.
