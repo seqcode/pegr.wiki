@@ -20,56 +20,28 @@ The deployment of PEGR generally follows the following steps.
 
 
 
+
+
+
+
 # Prerequisite: 
 
-install MariaDB, JDK and small packages
+Install MariaDB, JDK and small packages. A tested stack of versions is listed below.
+
+* MariaDB 10.4.6
+* OpenJDK 1.8.0_212
+* xlsx2csv 0.7.2
+
+Note that although Groovy and Grails are used to develop PEGR, they are not required on production server.
+
+
+
+
+
 
 # Configure Tomcat 
 
-   Option1: standalone Tomcat
-
-   Option2: Grails embedded Tomcat (easier alternative)
-
-# Configure Apache 
-
-   a) proxy pass to Tomcat
-
-   b) SSL configuration and enable https
-
-# Configure Single Sign-On
-
-
-# Deploy with standalone Tomcat
-
-# Update Shibboleth config
-
-In file /etc/shibboleth/shibboleth2.xml, add `attributePrefix="AJP_"` to `ApplicationDefaults`.
-
-
-# Config Apache server
-
-Update file /etc/httpd/conf/httpd.conf
-```
-RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
-```
-
-Update file /etc/httpd/conf.d/ssl.conf
-```
-<VirtualHost _default_:443>
-…
-ProxyRequests Off
-ProxyPreserveHost On
-ProxyPass /pegr ajp://localhost:8009/pegr
-
-<Location /pegr>
-  AuthType shibboleth
-  Require shibboleth
-</Location>
-…
-</VirtualHost>
-```
+## Option1: standalone Tomcat
 
 # Install tomcat 8.5.57 
 
@@ -106,7 +78,7 @@ Add AJP connector
 
 Move the pre-existing folders in /usr/local/tomcat8/apache-tomcat-8.5.57/webapps to a backup place.
 
-# Setup tomcat service
+
 
 Create file /etc/system/system/tomcat.service and add the following scripts
 
@@ -140,7 +112,8 @@ And run
 $ sudo systemctl daemon-reload
 ```
 
-# Deploy PEGR
+
+
 Create folder /usr/local/pegr and put pegr-config.properties and .ssh files here.
 
 Create folder /usr/local/pegr/files and put file QueueTemplate.xlsx here.
@@ -163,7 +136,9 @@ To enable tomcat service
 $ sudo systemctl enable tomcat
 ```
 
-# Deploy with embedded Tomcat
+
+
+## Option2: Grails embedded Tomcat (easier alternative)
 
 Steps:
 1. create folder /usr/local/pegr and put pegr.war, pegr-config.properties, .ssh, files here.
@@ -183,23 +158,29 @@ Steps:
  WantedBy=multi-user.target
 ```
 
-3. config Apache server
-http://tomcat.apache.org/tomcat-7.0-doc/proxy-howto.html
 
-/etc/httpd/conf/httpd.conf
-
+start pegr 
 ```
-LoadModule proxy_module  {path-to-modules}/mod_proxy.so
-RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
+    sudo systemctl daemon-reload # only needed for the first time
+    sudo systemctl enable pegr   # only needed for the first time  
+    sudo systemctl start pegr
 ```
-            
-Restrict IP for connections to port 8081
 
-SSL
 
-/etc/httpd/conf.d/ssl.conf
+
+
+
+
+
+
+
+# Configure Apache 
+
+   a) proxy pass to Tomcat
+
+   b) SSL configuration and enable https
+   
+   /etc/httpd/conf.d/ssl.conf
 
 ```
 <VirtualHost _default_:443>
@@ -210,7 +191,53 @@ ProxyPassReverse /pegr http://localhost:8081/pegr
 </VirtualHost>
 ```
                 
-Web Access
+/etc/httpd/conf/httpd.conf
+
+```
+LoadModule proxy_module  {path-to-modules}/mod_proxy.so
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
+```
+
+
+Update file /etc/httpd/conf/httpd.conf
+```
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
+```
+
+Update file /etc/httpd/conf.d/ssl.conf
+```
+<VirtualHost _default_:443>
+…
+ProxyRequests Off
+ProxyPreserveHost On
+ProxyPass /pegr ajp://localhost:8009/pegr
+
+<Location /pegr>
+  AuthType shibboleth
+  Require shibboleth
+</Location>
+…
+</VirtualHost>
+```
+
+
+
+
+# Configure Single Sign-On
+
+## Configure Shibboleth
+
+In file /etc/shibboleth/shibboleth2.xml, add `attributePrefix="AJP_"` to `ApplicationDefaults`.
+
+
+
+
+
+## Configure Cosign
 
 /etc/httpd/conf/httpd.conf
 
@@ -220,28 +247,5 @@ Web Access
 
 `CosignAllowPublicAccess Off`
 
-4. change default page: /var/www/thanos/html/index.html (sometimes, it's at /var/www/html/index.html)
 
-```
-<!DOCTYPE html>
-<html>
-      	<head>
-              	<meta charset="utf-8" />
-                <meta http-equiv="refresh" content="0; url=/pegr" />
-        </head>
-        <body>
-              	<h1>Redirecting</h1>
-                <p>If not redirected, please click on <a href="/pegr">here</a></p>
-        </body>
-</html>
-```
 
-5. start pegr 
-```
-    sudo systemctl daemon-reload # only needed for the first time
-    sudo systemctl enable pegr   # only needed for the first time  
-    sudo systemctl start pegr
-```
-
-6. check the logs
-    sudo journalctl -u pegr
