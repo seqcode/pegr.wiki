@@ -177,6 +177,29 @@ start pegr
    a) proxy pass to Tomcat
 
    b) SSL configuration and enable https
+
+### 1- Install mode_ssl and check if it working with apache
+
+`dnf install mod_ssl`
+
+`systemctl restart httpd`
+
+`apachectl -M | grep ssl`
+ 
+**It should show:** _ssl_module (shared)_
+
+### 2- Open TCP port 443 to allow https connection
+
+`firewall-cmd --zone=public --permanent --add-service=https`
+
+`firewall-cmd --reload`
+
+**Edit:** 
+
+_SSLCertificateFile /etc/pki/tls/certs/myserver.cer_
+
+_SSLCertificateKeyFile /etc/pki/tls/private/myserver.key_
+
    
    /etc/httpd/conf.d/ssl.conf
 
