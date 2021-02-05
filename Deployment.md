@@ -1,4 +1,42 @@
+The deployment of PEGR generally follows the following steps.
+
+[0. Prerequisite: install MariaDB, JDK and small packages](#0. Prerequisite: install MariaDB, JDK and small packages)
+
+1. Configure Tomcat 
+
+   Option1: standalone Tomcat
+
+   Option2: Grails embedded Tomcat (easier alternative)
+
+2. Configure Apache 
+
+   a) proxy pass to Tomcat
+
+   b) SSL configuration and enable https
+
+3. Configure Single Sign-On, e.g Shibboleth.
+
+
+
+# 0. Prerequisite: install MariaDB, JDK and small packages
+
+1. Configure Tomcat 
+
+   Option1: standalone Tomcat
+
+   Option2: Grails embedded Tomcat (easier alternative)
+
+2. Configure Apache 
+
+   a) proxy pass to Tomcat
+
+   b) SSL configuration and enable https
+
+3. Configure Single Sign-On, e.g Shibboleth.
+
+
 # Deploy with standalone Tomcat
+
 # Update Shibboleth config
 
 In file /etc/shibboleth/shibboleth2.xml, add `attributePrefix="AJP_"` to `ApplicationDefaults`.
