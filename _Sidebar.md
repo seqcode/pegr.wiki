@@ -6,7 +6,7 @@
 
 [Projects](https://github.com/seqcode/pegr/wiki/Projects)
 
-https://github.com/seqcode/pegr/wiki/Sample-submission-form
+[Sample submission form](https://github.com/seqcode/pegr/wiki/Sample-submission-form)
 
 [Kicking off analysis pipeline](https://github.com/seqcode/pegr/wiki/Kicking-off-analysis-pipeline)
 
