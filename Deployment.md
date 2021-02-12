@@ -45,11 +45,14 @@ Install MariaDB, JDK and small packages. Note that although Groovy and Grails ar
 
 
 `# CREATE DATABASE pegr;`
+
 `# CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';`
+
 `# GRANT ALL PRIVILEGES ON pegr.* TO 'pegr'@'localhost';`
+
 `# FLUSH PRIVILEGES;`
 
-Get the startup database from 
+Get the startup database from https://github.com/seqcode/pegr/tree/master/sample_files
 `$ mysql -u pegr -p pegr < pegr_timeStamp.sql`
 
 
