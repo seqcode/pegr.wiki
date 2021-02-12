@@ -1,10 +1,10 @@
-The deployment of PEGR generally follows the following steps.
+The Quick-start instruction in [README.md](https://github.com/seqcode/pegr/blob/master/README.md) shows how to run PEGR for development usually on a local machine. However, the deployment of PEGR to a production server involves different steps. The deployment of PEGR generally follows the following steps.
 
 0. [Prerequisite](#Prerequisite)
    
    Install MariaDB, JDK and small packages
 
-1. [Configure Tomcat](#Configure-Tomcat) 
+1. [Run WAR file using Tomcat](#Run-WAR-file-using-Tomcat) 
 
    Option1: standalone Tomcat
 
@@ -17,6 +17,9 @@ The deployment of PEGR generally follows the following steps.
    b) SSL configuration and enable https
 
 3. [Configure Single Sign-On, e.g Shibboleth](#Configure-Single-Sign-on)
+
+
+In contrast to the development environment, Groovy and Grails are not needed on the production server. We only need JDK to run the PEGR WAR file. 
 
 The following instructions are based on CentOS 8, but deployment on other Linux systems should be very similar.
 
@@ -64,7 +67,7 @@ Get the startup database from https://github.com/seqcode/pegr/tree/master/sample
 ### Copy xlsx2csv from old server to /usr/bin in the new server
 
 
-# Configure Tomcat 
+# Run WAR file using Tomcat
 
 ## Option1: standalone Tomcat
 
