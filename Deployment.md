@@ -19,7 +19,7 @@ The Quick-start instruction in [README.md](https://github.com/seqcode/pegr/blob/
 3. [Configure Single Sign-On, e.g Shibboleth](#Configure-Single-Sign-on)
 
 
-In contrast to the development environment, Groovy and Grails are not needed on the production server. We only need JDK to run the PEGR WAR file. 
+In contrast to the development environment, Groovy and Grails are not needed on the production server. We only need [Tomcat](http://tomcat.apache.org) to run the PEGR WAR file. 
 
 The following instructions are based on CentOS 8, but deployment on other Linux systems should be very similar.
 
