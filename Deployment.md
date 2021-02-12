@@ -42,20 +42,15 @@ Install MariaDB, JDK and small packages. Note that although Groovy and Grails ar
 
 ### Import database and create user in Mariadb
 
-#### On the old server: 
-`$ mysqldump -u username -p pegr > pegr_timeStamp.sql`
 
-#### on the new server:
 
-`$ mysql -u root -p`
+`# CREATE DATABASE pegr;`
+`# CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';`
+`# GRANT ALL PRIVILEGES ON pegr.* TO 'pegr'@'localhost';`
+`# FLUSH PRIVILEGES;`
 
-`$ CREATE DATABASE pegr;`
-
-`$ mysql -u root -p pegr < pegr_timeStamp.sql`
-
-`$ CREATE USER 'pegr'@'localhost' IDENTIFIED BY 'database_password';`
-
-`$ GRANT ALL PRIVILEGES ON * . * TO 'pegr'@'localhost';`
+Get the startup database from 
+`$ mysql -u pegr -p pegr < pegr_timeStamp.sql`
 
 
 ### Install Java8
