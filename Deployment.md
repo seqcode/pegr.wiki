@@ -40,7 +40,7 @@ Install MariaDB, JDK and small packages. Note that although Groovy and Grails ar
 
  `$ sudo mysql_secure_installation`
 
-### 4- Import database and create user in Mariadb
+### Import database and create user in Mariadb
 
 #### On the old server: 
 `$ mysqldump -u username -p pegr > pegr_timeStamp.sql`
