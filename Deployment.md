@@ -4,7 +4,7 @@ The Quick-start instruction in [README.md](https://github.com/seqcode/pegr/blob/
    
    Install MariaDB, JDK and small packages
 
-1. [Run WAR file using Tomcat](#Run-WAR-file-using-Tomcat) 
+1. [Run WAR file with Tomcat](#Run-WAR-file-with-Tomcat) 
 
    Option1: standalone Tomcat
 
@@ -67,7 +67,7 @@ Get the startup database from https://github.com/seqcode/pegr/tree/master/sample
 ### Copy xlsx2csv from old server to /usr/bin in the new server
 
 
-# Run WAR file using Tomcat
+# Run WAR file with Tomcat
 
 ## Option1: standalone Tomcat
 
