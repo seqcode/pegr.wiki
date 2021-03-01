@@ -15,6 +15,7 @@
 [Kicking off analysis pipeline](https://github.com/seqcode/pegr/wiki/Kicking-off-analysis-pipeline)
 
 [Analysis workflow tracking and quality control dashboard](https://github.com/seqcode/pegr/wiki/Analysis-workflow-tracking-and-quality-control-dashboard)
-[PEGR communicaation with NGS preprocessing scripts](https://github.com/seqcode/pegr/wiki/PEGR-communicaation-with-NGS-preprocessing-scripts)
+
+[PEGR interaction with NGS_Preprocessing_scripts](https://github.com/seqcode/pegr/wiki/PEGR-communicaation-with-NGS-preprocessing-scripts)
 
 [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
