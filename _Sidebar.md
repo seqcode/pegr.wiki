@@ -16,6 +16,6 @@
 
 [Analysis workflow tracking and quality control dashboard](https://github.com/seqcode/pegr/wiki/Analysis-workflow-tracking-and-quality-control-dashboard)
 
-[PEGR communication with NGS_Preprocessing_scripts](https://github.com/seqcode/pegr/wiki/PEGR-communication-with-NGS-preprocessing-scripts)
+[PEGR communication with NGS_preprocessing_scripts](https://github.com/seqcode/pegr/wiki/PEGR-communication-with-NGS-preprocessing-scripts)
 
 [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
