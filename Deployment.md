@@ -64,7 +64,7 @@ Get the startup database from https://github.com/seqcode/pegr/tree/master/sample
 `$ sudo dnf install java-1.8.0-openjdk-devel`
 
 
-### Install 
+### Install xlsx2csv
 
 Download xlsx2csv from https://github.com/seqcode/pegr/releases and copy it to /usr/bin in your server
 
