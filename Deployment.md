@@ -30,7 +30,7 @@ Install MariaDB, JDK and small packages. Note that although Groovy and Grails ar
 
 * MariaDB 10.4.6
 * OpenJDK 1.8.0_212
-* xlsx2csv 0.7.2 (attached to each release's assets https://github.com/seqcode/pegr/releases)
+* xlsx2csv 0.7.2 (download from the latest release's assets https://github.com/seqcode/pegr/releases)
 
 
 ### Install Maria DB
@@ -193,11 +193,6 @@ start pegr
     sudo systemctl enable pegr   # only needed for the first time  
     sudo systemctl start pegr
 ```
-
-
-
-
-
 
 
 
