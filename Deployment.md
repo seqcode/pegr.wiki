@@ -30,7 +30,7 @@ Install MariaDB, JDK and small packages. Note that although Groovy and Grails ar
 
 * MariaDB 10.4.6
 * OpenJDK 1.8.0_212
-* xlsx2csv 0.7.2
+* xlsx2csv 0.7.2 (attached to each release's assets https://github.com/seqcode/pegr/releases)
 
 
 ### Install Maria DB
@@ -64,7 +64,9 @@ Get the startup database from https://github.com/seqcode/pegr/tree/master/sample
 `$ sudo dnf install java-1.8.0-openjdk-devel`
 
 
-### Copy xlsx2csv from old server to /usr/bin in the new server
+### Install 
+
+Download xlsx2csv from https://github.com/seqcode/pegr/releases and copy it to /usr/bin in your server
 
 
 # Run WAR file with Tomcat
