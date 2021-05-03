@@ -26,6 +26,7 @@ Configuration files within PEGR are located in the folder pegr/grails-app/conf. 
   sso.type=
   sso.principle=
   grails.plugin.springsecurity.logout.afterLogoutUrl=
+  inventory.order.link=
   tomcat.version=
 ```
 
