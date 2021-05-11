@@ -1,5 +1,3 @@
-[PEGR War file](https://github.com/seqcode/pegr/wiki/Making-PEGR-War-updates)
-
 [Deployment](https://github.com/seqcode/pegr/wiki/Deployment)
 
 [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)
