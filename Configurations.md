@@ -21,7 +21,14 @@ A sample "pegr-config.properties" file is provided [here](https://github.com/seq
   sso.principle=
   grails.plugin.springsecurity.logout.afterLogoutUrl=
   inventory.order.link=
-  tomcat.version=
 ```
 
-The "dataSource" related fields are for the database connection. The "Walle" related fields are used to connect to the repository of sequencer generated files. The "filesroot" is the root folder for saving the PEGR files, e.g. gel images. The "grails.mail" related field are the connection credentials for mails. And "cosign" points to the Cosign Single SignOn url and "grails.plugin.springsecurity.logout.afterLogoutUrl" is the logout url for Cosign Single SignOn.
+* The "dataSource" related fields are for the database connection. 
+
+* The "Walle" related fields are used to connect to the repository of sequencer generated files. 
+
+* The "filesroot" is the root folder for saving the PEGR files, e.g. gel images. 
+
+* The "grails.mail" related field are the connection credentials for mails. 
+
+* And "cosign" points to the Cosign Single SignOn url and "grails.plugin.springsecurity.logout.afterLogoutUrl" is the logout url for Cosign Single SignOn.
