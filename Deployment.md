@@ -142,7 +142,7 @@ $ sudo systemctl daemon-reload
 
 
 
-Create folder /usr/local/pegr and put pegr-config.properties (see [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)) and .ssh files here.
+Create folder /usr/local/pegr and put pegr-config.properties (see [Configurations](https://github.com/seqcode/pegr/wiki/Configurations) for details) and .ssh files here.
 
 Create folder /usr/local/pegr/files and put file QueueTemplate.xlsx here.
 
@@ -169,7 +169,7 @@ $ sudo systemctl enable tomcat
 ## Option2: Grails embedded Tomcat (easier alternative)
 
 Steps:
-1. create folder /usr/local/pegr and put pegr.war, pegr-config.properties ([Configurations](https://github.com/seqcode/pegr/wiki/Configurations)), .ssh, files here.
+1. create folder /usr/local/pegr and put pegr.war, pegr-config.properties (see [Configurations](https://github.com/seqcode/pegr/wiki/Configurations) for details), .ssh, files here.
 
 2. create /etc/systemd/system/pegr.service
 
