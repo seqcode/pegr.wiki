@@ -11,17 +11,23 @@ A sample "pegr-config.properties" file is provided [here](https://github.com/seq
 ```
 
 
-2. (required) The field "filesroot" points to the root directory for files that are used in PEGR, such as protocol PDF files, gel and sonication pictures, inventory images, and unknown index files. For example,
+2. (required) The field "filesroot" points to the root directory for files that are used in PEGR, such as protocol PDF files, gel and sonication pictures, images of inventory items, and unknown index files. For example,
 ```
   filesroot=~/tmp
 ```
 
-3. (required) 
+3. (required) Fields starting with 'sso' are Single Sign-On configurations. An example of 
 ```
-  sso.url=
   sso.type=
+  sso.url=
   sso.principle=
+```
 
+If you do not need to use Single Sign-On for authentication, you can simply set them to "none". For example,
+```
+  sso.type=none
+  sso.url=none
+  sso.principle=none
 ```
 
 4. (optional)
