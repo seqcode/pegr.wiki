@@ -16,11 +16,12 @@ A sample "pegr-config.properties" file is provided [here](https://github.com/seq
   filesroot=~/tmp
 ```
 
-3. (required) Fields starting with 'sso' are Single Sign-On configurations. An example of 
+3. (required) Fields starting with 'sso' are Single Sign-On (SSO) configurations. Once these fields are set correctly, PEGR users can be pre-authenticated through the external SSO server and PEGR does not need to store the users authentication information like passwords. The "sso.type" indicates by which type of mechanism the SSO server passes over the user identity, and it accepts the value of either "Attribute" or "Header". Other values will be discarded by PEGR. The "sso.url" points to the SSO server. And the field "sso.principle" is the name of the identity principle passed over, e.g. "remote_usr" and "eduPersonPrincipalName". An example is as follows.
+
 ```
-  sso.type=
-  sso.url=
-  sso.principle=
+  sso.type=Attribute
+  sso.url=https://some.single.sign.on.server
+  sso.principle=eduPersonPrincipalName
 ```
 
 If you do not need to use Single Sign-On for authentication, you can simply set them to "none". For example,
@@ -30,28 +31,29 @@ If you do not need to use Single Sign-On for authentication, you can simply set 
   sso.principle=none
 ```
 
-4. (optional)
+4. (optional) An optional field is to set the URL once users have logged out. For example,
 ```
-  grails.mail.host=
-  grails.mail.port=
-  grails.mail.username=
-  grails.mail.password=
+  grails.plugin.springsecurity.logout.afterLogoutUrl=https://some.server/user/afterLogout
 ```
 
-
-  grails.plugin.springsecurity.logout.afterLogoutUrl=
+5. (optional) Fields starting with "grails.mail" are the configurations to connect to your mail server. An example is
+```
+  grails.mail.host=smtp.gmail.com
+  grails.mail.port=465
+  grails.mail.username=some_usename@gmail.com
+  grails.mail.password=some_password
 ```
 
-2. (optional) Fields starting with "ngsRepo" are the configurations to connect to the repository where the sequencing data is stored. PEGR needs
-An example is 
+6. (optional) Fields starting with "ngsRepo" are the configurations to connect to the repository where the sequencing data is stored. Once these fields are set, PEGR will be able to connect to the data repository and check the status of new sequencing runs. PEGR will then deliver sample meta information for the new sequence runs to the repository for external analysis workflows to consume. An example is as follows 
 ```
-  ngsRepo.host=
-  ngsRepo.username=
-  ngsRepo.port=
-  ngsRepo.root=
-  ngsRepo.keyfile=
+  ngsRepo.host=xxx.xx.x.xxx
+  ngsRepo.username=some_username
+  ngsRepo.port=22
+  ngsRepo.root=/home/some_username/some_folder
+  ngsRepo.keyfile=/usr/local/pegr/.ssh/local_rsa
 ```
 
+7. (optional) Another optional Field is an external url to order inventory. For example,
 ```
-  inventory.order.link=
+  inventory.order.link=https://www.quartzy.com
 ```
