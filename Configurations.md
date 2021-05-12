@@ -2,28 +2,52 @@ Users need to prepare a file named "pegr-config.properties" and put it in the fo
 
 A sample "pegr-config.properties" file is provided [here](https://github.com/seqcode/pegr/blob/master/sample_files/pegr-config.properties). 
 
+* (required) Fields starting with "dataSource" are configurations to connect to the database. An example of connection to a MySQL or MariaDB database is
 ```
-  dataSource.url=
-  dataSource.username=
-  dataSource.password=
+  dataSource.url=jdbc:mysql://localhost/pegrDB?useUnicode=true&characterEncoding=UTF-8
+  dataSource.username=my_username
+  dataSource.password=my_password
+```
+Here "pegrDB" is the database name, and "my_username" and "my_password" are the database username and password respectively. You can substitute with your own values.
+
+* Fields starting with "ngsRepo" are the configurations to connect to the repository where the sequencing data is stored. PEGR needs
+An example is 
+```
   ngsRepo.host=
   ngsRepo.username=
   ngsRepo.port=
   ngsRepo.root=
   ngsRepo.keyfile=
+```
+
+* The field 
+```
   filesroot=
+```
+
+
+```
   grails.mail.host=
   grails.mail.port=
   grails.mail.username=
   grails.mail.password=
+```
+
+
+```
   sso.url=
   sso.type=
   sso.principle=
+
+```
   grails.plugin.springsecurity.logout.afterLogoutUrl=
+```
+
+```
   inventory.order.link=
 ```
 
-* The "dataSource" related fields are for the database connection. 
+
 
 * The "Walle" related fields are used to connect to the repository of sequencer generated files. 
 
