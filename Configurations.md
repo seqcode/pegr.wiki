@@ -42,7 +42,7 @@ If you do not need to use Single Sign-On for authentication, you can simply set 
   grails.mail.username=some_usename@gmail.com
   grails.mail.password=some_password
 ```
-If you have a local mail server set up, such as Postfix, you can set the configurations as
+If you have a local mail server set up, such as Postfix, and it does not require password authentication, you can set the configurations as
 ```
   grails.mail.host=localhost
   grails.mail.port=25
