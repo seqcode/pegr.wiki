@@ -10,7 +10,6 @@ A sample "pegr-config.properties" file is provided [here](https://github.com/seq
   dataSource.password=my_password
 ```
 
-
 2. (required) The field "filesroot" points to the root directory for files that are used in PEGR, such as protocol PDF files, gel and sonication pictures, images of inventory items, and unknown index files. For example,
 ```
   filesroot=~/tmp
@@ -42,6 +41,13 @@ If you do not need to use Single Sign-On for authentication, you can simply set 
   grails.mail.port=465
   grails.mail.username=some_usename@gmail.com
   grails.mail.password=some_password
+```
+If you have a local mail server set up, such as Postfix, you can set the configurations as
+```
+  grails.mail.host=localhost
+  grails.mail.port=25
+  grails.mail.username=
+  grails.mail.password=
 ```
 
 6. (optional) Fields starting with "ngsRepo" are the configurations to connect to the repository where the sequencing data is stored. Once these fields are set, PEGR will be able to connect to the data repository and check the status of new sequencing runs. PEGR will then deliver sample meta information for the new sequence runs to the repository for external analysis workflows to consume. An example is as follows 
