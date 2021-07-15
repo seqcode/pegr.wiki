@@ -12,10 +12,10 @@ A sample "pegr-config.properties" file is provided [here](https://github.com/seq
 
 2. (required) The field "filesroot" points to the root directory for files that are used in PEGR, such as protocol PDF files, gel and sonication pictures, images of inventory items, and unknown index files. For example,
 ```
-  filesroot=~/tmp
+  filesroot=/tmp
 ```
 
-3. (required) Fields starting with 'sso' are Single Sign-On (SSO) configurations. Once these fields are set correctly, PEGR users can be pre-authenticated through the external SSO server and PEGR does not need to store the users authentication information like passwords. The "sso.type" indicates by which type of mechanism the SSO server passes over the user identity, and it accepts the value of either "Attribute" or "Header". Other values will be discarded by PEGR. The "sso.url" points to the SSO server. And the field "sso.principle" is the name of the identity principle passed over, e.g. "remote_usr" and "eduPersonPrincipalName". An example is as follows.
+3. (required) Fields starting with 'sso' are Single Sign-On (SSO) configurations. Once these fields are set correctly, PEGR users can be pre-authenticated through the external SSO system, such as shibboleth and Azure, and PEGR does not need to store the users authentication information like passwords. The "sso.type" indicates by which type of mechanism the SSO server passes over the user identity, and it accepts the value of either "Attribute" or "Header". Other values will be discarded by PEGR. The "sso.url" points to the SSO server. And the field "sso.principle" is the name of the identity principle passed over, e.g. "remote_usr" and "eduPersonPrincipalName". An example is as follows.
 
 ```
   sso.type=Attribute
@@ -35,7 +35,7 @@ If you do not need to use Single Sign-On for authentication, you can simply set 
   grails.plugin.springsecurity.logout.afterLogoutUrl=https://some.server/user/afterLogout
 ```
 
-5. (optional) Fields starting with "grails.mail" are the configurations to connect to your mail server. An example is
+5. (optional) Fields starting with "grails.mail" are the configurations to connect to your mail server. Mail is used by PEGR for services such as user registration and password reset. An example is
 ```
   grails.mail.host=smtp.gmail.com
   grails.mail.port=465
