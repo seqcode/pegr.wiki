@@ -1,4 +1,4 @@
-The Quick-start instruction in [README.md](https://github.com/seqcode/pegr/blob/master/README.md) shows how to run PEGR for development usually on a local machine. However, the deployment of PEGR to a production server involves different steps. The deployment of PEGR generally follows the following steps.
+The Quick-start instruction in [README.md](https://github.com/seqcode/pegr/blob/master/README.md) shows how to run PEGR on a local machine. However, the deployment of PEGR to a production server involves different steps. The deployment of PEGR generally follows the following steps.
 
 0. [Prerequisite](#Prerequisite)
    
