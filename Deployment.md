@@ -28,9 +28,8 @@ The following instructions are based on CentOS 8, but deployment on other Linux 
 
 Install MariaDB, JDK and small packages. Note that although Groovy and Grails are used to develop PEGR, they are not required on production server. A tested stack of versions is listed below.
 
-* MariaDB 10.4.6
-* OpenJDK 1.8.0_212
-* xlsx2csv 0.7.2 (download from the latest release's assets https://github.com/seqcode/pegr/releases)
+* MariaDB 10.5.5
+* OpenJDK 11.0.12
 
 
 ### Install Maria DB
@@ -59,14 +58,9 @@ Get the startup database from https://github.com/seqcode/pegr/tree/master/sample
 `$ mysql -u pegr -p pegr < pegr_timeStamp.sql`
 
 
-### Install Java8
+### Install Java11
 
-`$ sudo dnf install java-1.8.0-openjdk-devel`
-
-
-### Install xlsx2csv
-
-Download xlsx2csv from https://github.com/seqcode/pegr/releases and copy it to /usr/bin in your server
+`$ sudo dnf install java-11.0.12-openjdk-devel`
 
 
 # Run WAR file with Tomcat
