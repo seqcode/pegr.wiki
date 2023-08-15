@@ -285,7 +285,10 @@ ProxyPass /pegr ajp://localhost:8009/pegr
 
 # Configure Single Sign-On
 
-## Example: Shibboleth
+## CI Logon
+See [https://github.com/seqcode/pegr/wiki/CI-Logon](https://github.com/seqcode/pegr/wiki/CI-Logon)
+
+## Shibboleth
 
 1. Update Shibboleth config
 
@@ -306,7 +309,7 @@ Update file /etc/httpd/conf.d/ssl.conf
 ```
 
 
-## Configure Cosign
+## Cosign
 
 /etc/httpd/conf/httpd.conf
 
