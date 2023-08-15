@@ -25,32 +25,35 @@ $ sudo rpm -ivh mod_auth_openidc-2.4.14.2-1.el8.x86_64.rpm
 
 # Update /etc/httpd/openidc.d/openidc.conf
 
-`#LoadModule auth_openidc_module modules/mod_auth_openidc.so
+```
+#LoadModule auth_openidc_module modules/mod_auth_openidc.so
 OIDCProviderMetadataURL https://cilogon.org/.well-known/openid-configuration
-OIDCScope "openid email profile org.cilogon.userinfo"`
+OIDCScope "openid email profile org.cilogon.userinfo"
 
-`OIDCClientID "cilogon:/client_id/24a027a612ffedd50689d7d573f7167d"`
-`OIDCClientSecret "p3iYyCRQKOc_LvkwR4jmgH1knNTEKc6r6rYs6lposCiPEIOz7xGQSTJcqQRwihqhVmSwxpRBnpBrggk3rzeucA"`
-`OIDCCryptoPassphrase "rnGmXu37/LpAJD+65cuIUkawrNtyfnwS"`
 
-`# For debugging/seeing session info. Can be removed for production:`
-`OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session`
+OIDCClientID "cilogon:/client_id/24a027a612ffedd50689d7d573f7167d"
+OIDCClientSecret "p3iYyCRQKOc_LvkwR4jmgH1knNTEKc6r6rYs6lposCiPEIOz7xGQSTJcqQRwihqhVmSwxpRBnpBrggk3rzeucA"
+OIDCCryptoPassphrase "rnGmXu37/LpAJD+65cuIUkawrNtyfnwS"
 
-`OIDCRedirectURI https://thanos.vmhost.psu.edu/valid/redirect_uri`
+# For debugging/seeing session info. Can be removed for production:
+OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session
 
-`<Location /oidc/>`
-  `AuthType openid-connect`
-  `Require valid-user`
-`</Location>`
+OIDCRedirectURI https://thanos.vmhost.psu.edu/valid/redirect_uri
 
-`<Location />`
-  `AuthType openid-connect`
-  `Require valid-user`
-  `OIDCUnAuthAction pass`
-`</Location>`
+<Location /oidc/>
+  AuthType openid-connect
+  Require valid-user
+</Location>
 
-`<Location /sso>`
-  `AuthType openid-connect`
-  `Require valid-user`
-  `OIDCUnAuthAction auth`
-`</Location>`
+<Location />
+  AuthType openid-connect
+  Require valid-user
+  OIDCUnAuthAction pass
+</Location>
+
+<Location /sso>
+  AuthType openid-connect
+  Require valid-user
+  OIDCUnAuthAction auth
+</Location>
+```
