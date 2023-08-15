@@ -2,6 +2,8 @@
 
 [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)
 
+[CI Logon](https://github.com/seqcode/pegr/wiki/CI-Logon)
+
 [Authentication and authorization](https://github.com/seqcode/pegr/wiki/Authentication-and-authorization)
 
 [Admin](https://github.com/seqcode/pegr/wiki/Admin)
