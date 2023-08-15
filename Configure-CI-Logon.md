@@ -25,9 +25,9 @@ $ sudo rpm -ivh mod_auth_openidc-2.4.14.2-1.el8.x86_64.rpm
 
 # Update /etc/httpd/openidc.d/openidc.conf
 
-`#LoadModule auth_openidc_module modules/mod_auth_openidc.so`
-`OIDCProviderMetadataURL https://cilogon.org/.well-known/openid-configuration`
-`OIDCScope "openid email profile org.cilogon.userinfo"`
+`#LoadModule auth_openidc_module modules/mod_auth_openidc.so
+OIDCProviderMetadataURL https://cilogon.org/.well-known/openid-configuration
+OIDCScope "openid email profile org.cilogon.userinfo"`
 
 `OIDCClientID "cilogon:/client_id/24a027a612ffedd50689d7d573f7167d"`
 `OIDCClientSecret "p3iYyCRQKOc_LvkwR4jmgH1knNTEKc6r6rYs6lposCiPEIOz7xGQSTJcqQRwihqhVmSwxpRBnpBrggk3rzeucA"`
