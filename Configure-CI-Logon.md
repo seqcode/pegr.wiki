@@ -43,29 +43,30 @@ OIDCProviderMetadataURL https://cilogon.org/.well-known/openid-configuration
 OIDCScope "openid email profile org.cilogon.userinfo"
 
 
-OIDCClientID "cilogon:/client_id/24a027a612ffedd50689d7d573f7167d"
-OIDCClientSecret "p3iYyCRQKOc_LvkwR4jmgH1knNTEKc6r6rYs6lposCiPEIOz7xGQSTJcqQRwihqhVmSwxpRBnpBrggk3rzeucA"
-OIDCCryptoPassphrase "rnGmXu37/LpAJD+65cuIUkawrNtyfnwS"
+OIDCClientID "cilogon:/client_id/XXXXXXXXXXXXXXXXXXXX"
+OIDCClientSecret "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+OIDCCryptoPassphrase "XXXXXXXXXXXXXXXXXX"
 
 # For debugging/seeing session info. Can be removed for production:
 OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session
 
 OIDCRedirectURI https://thanos.vmhost.psu.edu/valid/redirect_uri
 
-<Location /oidc/>
+<Location /valid>
   AuthType openid-connect
   Require valid-user
-</Location>
-
-<Location />
-  AuthType openid-connect
-  Require valid-user
-  OIDCUnAuthAction pass
 </Location>
 
 <Location /sso>
   AuthType openid-connect
   Require valid-user
-  OIDCUnAuthAction auth
 </Location>
+
+<Location /pegr>
+  AuthType openid-connect
+  Require valid-user
+  OIDCUnAuthAction pass
+</Location>
+
+
 ```
