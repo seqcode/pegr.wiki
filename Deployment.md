@@ -256,14 +256,6 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
 ```
 
-
-Update file /etc/httpd/conf/httpd.conf
-```
-RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
-```
-
 Update file /etc/httpd/conf.d/ssl.conf
 ```
 <VirtualHost _default_:443>
