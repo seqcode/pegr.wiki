@@ -1,5 +1,3 @@
-# Deploy to Rocky Linux 9
-
 1. Set a FQDN (Fully Qualified Domain Name) 
 ```
 $ hostnamectl set-hostname vesta.cac.cornell.edu
@@ -86,5 +84,23 @@ Secure MariaDB by running
 $ sudo mysql_secure_installation
 ```
 The first step asks for the root password, which hasn’t been set so we’ll press ENTER as it recommends. Next, we’ll be prompted to set that root password. Type Y then ENTER to enter a password for the root database user, then follow the prompts. After updating the password, we will accept all the security suggestions that follow by pressing y and then ENTER. This will remove anonymous users, disallow remote root login, remove the test database, and reload the privilege tables.
+
+Import pegr database and create user in Mariadb
+
+```
+mysql -u root -p
+```
+
+```
+> CREATE DATABASE pegr;
+> CREATE USER 'pegr'@'localhost' IDENTIFIED BY '<MY_PASSWORD>';
+> GRANT ALL PRIVILEGES ON pegr.* TO 'pegr'@'localhost';
+> FLUSH PRIVILEGES;
+```
+
+Import the database, e.g. the startup databas from https://github.com/seqcode/pegr/tree/master/sample_files 
+```
+$ mysql -u pegr -p pegr < pegr_timeStamp.sql
+```
 
 8. deploy PEGR 
