@@ -104,3 +104,14 @@ $ mysql -u pegr -p pegr < pegr_timeStamp.sql
 ```
 
 8. deploy PEGR 
+```
+$ sudo systemctl stop tomcat
+```
+Remove non-used folders in /opt/tomcat/webapps and then move the pegr war file to tomcat
+```
+$ sudo mv pegr-0.1.war /opt/tomcat/webapps/pegr.war
+```
+Restart tomcat
+```
+$ sudo systemctl start tomcat
+```
