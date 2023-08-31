@@ -27,8 +27,8 @@ Create a httpd configure file /etc/httpd/conf.d/vesta.conf
 <VirtualHost _default_:80>
 ProxyRequests Off
 ProxyPreserveHost On
-ProxyPass /pegr http://localhost:8009/pegr
-ProxyPassReverse /pegr http://localhost:8009/pegr
+ProxyPass /pegr http://localhost:8081/pegr
+ProxyPassReverse /pegr http://localhost:8081/pegr
 </VirtualHost>
 ```
 
@@ -36,78 +36,13 @@ ProxyPassReverse /pegr http://localhost:8009/pegr
 
 5. configure CILogon
 
-6. install tomcat
+6. install Java
 ```
 $ sudo dnf install -y java-11-openjdk
-$ sudo useradd -r -d /opt/tomcat/ -s /sbin/nologin -c "Tomcat User" tomcat
-$ wget https://dlcdn.apache.org/tomcat/tomcat-10/v10.1.13/bin/apache-tomcat-10.1.13.tar.gz
-$ sudo tar xf apache-tomcat-10.1.13.tar.gz -C /opt/tomcat --strip-components=1
-$ sudo chown -R tomcat:tomcat /opt/tomcat/
-
-```
-
-Update the tomcat server configuration file
-```
-$ sudo nano /opt/tomcat/conf/server.xml
-```
-Disable the default connector
-```
-<!--
-<Connector port="8080" protocol="HTTP/1.1"
-               connectionTimeout="20000"
-               redirectPort="8443" />
--->
-```
-
-Then add the following connector
-```
-<Connector secretRequired="false" 
-               port="8009" 
-               protocol="AJP/1.3" 
-               tomcatAuthentication="false" 
-               redirectPort="8443" 
-               address="127.0.0.1"  
-               allowedRequestAttributesPattern=".*"
-               />
 
 ```
 
 
-Define a service for tomcat
-
-```
-$ nano /usr/lib/systemd/system/tomcat.service
-```
-And add the following 
-```
-[Unit]
-Description=Apache Tomcat Server
-After=syslog.target network.target
-
-[Service]
-Type=forking
-User=tomcat
-Group=tomcat
-
-Environment=CATALINA_PID=/opt/tomcat/temp/tomcat.pid
-Environment=CATALINA_HOME=/opt/tomcat
-Environment=CATALINA_BASE=/opt/tomcat
-
-ExecStart=/opt/tomcat/bin/catalina.sh start
-ExecStop=/opt/tomcat/bin/catalina.sh stop
-
-RestartSec=10
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-Enable the tomcat service
-```
-$ sudo systemctl daemon-reload
-$ sudo systemctl enable --now tomcat.service
-$ sudo systemctl status tomcat.service
-```
 
 7. install MariaDB
 ```
@@ -141,18 +76,38 @@ $ mysql -u pegr -p pegr < pegr_timeStamp.sql
 ```
 
 8. deploy PEGR 
-Set up pegr configure files.
+```
+$ mkdir /usr/local/pegr
+$ mkdir /usr/local/pegr/files
+```
+
+Copy pegr.war here and set up pegr configure files.
+```
+$ nano /usr/local/pegr/pegr-config.properties
+```
+Set up pegr service
+```
+$ nano /usr/lib/systemd/system/pegr.service
+```
+And add the following 
+```
+[Unit]
+ Description = Java Service
+ After=network.target
+[Service]
+ SyslogIdentifier=pegr
+ Type = simple
+ SuccessExitStatus=143
+ ExecStart = /usr/bin/java -Dserver.port=8081 -Dhttp.proxyPort=80 -Dgrails.env=prod -jar /usr/local/pegr/pegr.war
+[Install]
+ WantedBy=multi-user.target
+
+```
+Enable the pegr service
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable --now pegr.service
+$ sudo systemctl status pegr.service
+```
 
 
-
-```
-$ sudo systemctl stop tomcat
-```
-Remove the default folders in /opt/tomcat/webapps/ and then move the pegr war file to tomcat
-```
-$ sudo mv pegr-0.1.war /opt/tomcat/webapps/pegr.war
-```
-Restart tomcat
-```
-$ sudo systemctl start tomcat
-```
