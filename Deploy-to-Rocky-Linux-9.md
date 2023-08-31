@@ -32,6 +32,11 @@ ProxyPassReverse /pegr http://localhost:8081/pegr
 </VirtualHost>
 ```
 
+Allow Apache to make outbound connections
+```
+$ sudo /usr/sbin/setsebool -P httpd_can_network_connect 1 
+```
+
 4. add SSL cert
 
 5. configure CILogon
