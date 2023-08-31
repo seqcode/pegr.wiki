@@ -74,6 +74,17 @@ $ sudo systemctl enable --now tomcat.service
 $ sudo systemctl status tomcat.service
 ```
 
-7. install database
+7. install MariaDB
+```
+$ sudo dnf install mariadb-server
+$ sudo systemctl start mariadb
+$ sudo systemctl status mariadb
+$ sudo systemctl enable mariadb
+```
+Secure MariaDB by running 
+```
+$ sudo mysql_secure_installation
+```
+The first step asks for the root password, which hasn’t been set so we’ll press ENTER as it recommends. Next, we’ll be prompted to set that root password. Type Y then ENTER to enter a password for the root database user, then follow the prompts. After updating the password, we will accept all the security suggestions that follow by pressing y and then ENTER. This will remove anonymous users, disallow remote root login, remove the test database, and reload the privilege tables.
 
 8. deploy PEGR 
