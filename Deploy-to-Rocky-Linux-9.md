@@ -22,6 +22,16 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ```
 
+Create a httpd configure file /etc/httpd/conf.d/vesta.conf
+```
+<VirtualHost _default_:80>
+ProxyRequests Off
+ProxyPreserveHost On
+ProxyPass /pegr http://localhost:8009/pegr
+ProxyPassReverse /pegr http://localhost:8009/pegr
+</VirtualHost>
+```
+
 4. add SSL cert
 
 5. configure CILogon
@@ -35,6 +45,33 @@ $ sudo tar xf apache-tomcat-10.1.13.tar.gz -C /opt/tomcat --strip-components=1
 $ sudo chown -R tomcat:tomcat /opt/tomcat/
 
 ```
+
+Update the tomcat server configuration file
+```
+$ sudo nano /opt/tomcat/conf/server.xml
+```
+Disable the default connector
+```
+<!--
+<Connector port="8080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               redirectPort="8443" />
+-->
+```
+
+Then add the following connector
+```
+<Connector secretRequired="false" 
+               port="8009" 
+               protocol="AJP/1.3" 
+               tomcatAuthentication="false" 
+               redirectPort="8443" 
+               address="127.0.0.1"  
+               allowedRequestAttributesPattern=".*"
+               />
+
+```
+
 
 Define a service for tomcat
 
@@ -104,10 +141,14 @@ $ mysql -u pegr -p pegr < pegr_timeStamp.sql
 ```
 
 8. deploy PEGR 
+Set up pegr configure files.
+
+
+
 ```
 $ sudo systemctl stop tomcat
 ```
-Remove non-used folders in /opt/tomcat/webapps and then move the pegr war file to tomcat
+Remove the default folders in /opt/tomcat/webapps/ and then move the pegr war file to tomcat
 ```
 $ sudo mv pegr-0.1.war /opt/tomcat/webapps/pegr.war
 ```
