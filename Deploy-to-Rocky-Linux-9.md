@@ -29,6 +29,7 @@ ProxyRequests Off
 ProxyPreserveHost On
 ProxyPass /pegr http://localhost:8081/pegr
 ProxyPassReverse /pegr http://localhost:8081/pegr
+RedirectMatch ^/$ /pegr/
 </VirtualHost>
 ```
 
