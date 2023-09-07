@@ -33,6 +33,7 @@ $ sudo dnf install mod_ssl
 ```
 Update /etc/httpd/conf.d/ssl.conf
 ```
+...
 <VirtualHost _default_:443>
 DocumentRoot "/var/www/html"
 ServerName xxx.xxx.edu:443
