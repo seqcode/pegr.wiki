@@ -18,7 +18,7 @@ You will receive an email from CILogon once your app is approved.
 Go to the pegr configuration file, e.g. /usr/local/pegr/pegr-config.properties, and set
 
 sso.url=<HOST>/sso
-
+sos.type=Header
 sso.principle=OIDC_CLAIM_eppn
 
 # Install mod_auth_openidc on Apache HTTPD 2.x 
