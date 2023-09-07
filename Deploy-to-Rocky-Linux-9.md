@@ -38,6 +38,7 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
 
 ...
+
 <VirtualHost _default_:443>
 DocumentRoot "/var/www/html"
 ServerName xxx.xxx.edu:443
