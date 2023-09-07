@@ -22,17 +22,6 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ```
 
-Create a httpd configure file /etc/httpd/conf.d/vesta.conf
-```
-<VirtualHost _default_:80>
-ProxyRequests Off
-ProxyPreserveHost On
-ProxyPass /pegr http://localhost:8081/pegr
-ProxyPassReverse /pegr http://localhost:8081/pegr
-RedirectMatch ^/$ /pegr/
-</VirtualHost>
-```
-
 Allow Apache to make outbound connections
 ```
 $ sudo /usr/sbin/setsebool -P httpd_can_network_connect 1 
