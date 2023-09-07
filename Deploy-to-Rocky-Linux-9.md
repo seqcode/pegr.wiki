@@ -33,12 +33,6 @@ $ sudo dnf install mod_ssl
 ```
 Update /etc/httpd/conf.d/ssl.conf
 ```
-RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
-
-...
-
 <VirtualHost _default_:443>
 DocumentRoot "/var/www/html"
 ServerName xxx.xxx.edu:443
@@ -59,6 +53,10 @@ SSLCertificateChainFile /etc/pki/tls/certs/xxx_interm.cer
 ...
 
 </VirtualHost>
+
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
 ```
 
 5. configure CILogon
