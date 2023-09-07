@@ -39,6 +39,37 @@ $ sudo /usr/sbin/setsebool -P httpd_can_network_connect 1
 ```
 
 4. add SSL cert
+```
+$ sudo dnf install mod_ssl
+```
+Update /etc/httpd/conf.d/ssl.conf
+```
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
+
+...
+<VirtualHost _default_:443>
+DocumentRoot "/var/www/html"
+ServerName xxx.xxx.edu:443
+ServerAlias xxx.xxx.edu
+
+ProxyRequests Off
+ProxyPreserveHost On
+ 
+ProxyPass /pegr ajp://localhost:8081/pegr
+ProxyPassReverse /pegr http://localhost:8081/pegr
+
+RedirectMatch ^/$ /pegr/
+
+SSLCertificateFile /etc/pki/tls/certs/xxx.cer
+SSLCertificateKeyFile /etc/pki/tls/private/xxx.key
+SSLCertificateChainFile /etc/pki/tls/certs/xxx_interm.cer
+
+...
+
+</VirtualHost>
+```
 
 5. configure CILogon
 
