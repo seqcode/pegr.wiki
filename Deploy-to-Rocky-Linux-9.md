@@ -62,6 +62,41 @@ SSLCertificateChainFile /etc/pki/tls/certs/xxx_interm.cer
 ```
 
 5. configure CILogon
+```
+$ dnf install mod_auth_openidc
+```
+Create configure file /etc/httpd/conf.d/openidc.conf
+```
+#LoadModule auth_openidc_module modules/mod_auth_openidc.so
+OIDCProviderMetadataURL https://cilogon.org/.well-known/openid-configuration
+OIDCScope "openid email profile org.cilogon.userinfo"
+
+
+OIDCClientID "cilogon:/client_id/xxxxxxxxxx"
+OIDCClientSecret "xxxxxxxxxxxx"
+OIDCCryptoPassphrase "xxxxxxxxx"
+
+# For debugging/seeing session info. Can be removed for production:
+OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session
+
+OIDCRedirectURI https://vesta.cac.cornell.edu/valid/redirect_uri
+
+<Location /valid>
+  AuthType openid-connect
+  Require valid-user
+</Location>
+
+<Location /sso>
+  AuthType openid-connect
+  Require valid-user
+</Location>
+
+<Location /pegr>
+  AuthType openid-connect
+  Require valid-user
+  OIDCUnAuthAction pass
+</Location>
+```
 
 6. install Java
 ```
