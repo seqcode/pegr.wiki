@@ -17,7 +17,7 @@ You will receive an email from CILogon once your app is approved.
 
 Go to the pegr configuration file, e.g. /usr/local/pegr/pegr-config.properties, and set
 
-sso.url=<REDIRECT_URL>
+sso.url=<HOST>/sso
 
 sso.principle=OIDC_CLAIM_eppn
 
