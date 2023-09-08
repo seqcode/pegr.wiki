@@ -35,14 +35,11 @@ Update /etc/httpd/conf.d/ssl.conf
 ```
 ...
 <VirtualHost _default_:443>
-DocumentRoot "/var/www/html"
-ServerName xxx.xxx.edu:443
-ServerAlias xxx.xxx.edu
-
+...
 ProxyRequests Off
 ProxyPreserveHost On
  
-ProxyPass /pegr ajp://localhost:8081/pegr
+ProxyPass /pegr http://localhost:8081/pegr
 ProxyPassReverse /pegr http://localhost:8081/pegr
 
 RedirectMatch ^/$ /pegr/
@@ -64,12 +61,13 @@ RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
 ```
 $ dnf install mod_auth_openidc
 ```
-Create configure file /etc/httpd/conf.d/openidc.conf
+Update /etc/httpd/conf.d/ssl.conf
 ```
+<VirtualHost _default_:443>
+...
 #LoadModule auth_openidc_module modules/mod_auth_openidc.so
 OIDCProviderMetadataURL https://cilogon.org/.well-known/openid-configuration
 OIDCScope "openid email profile org.cilogon.userinfo"
-
 
 OIDCClientID "cilogon:/client_id/xxxxxxxxxx"
 OIDCClientSecret "xxxxxxxxxxxx"
@@ -95,6 +93,25 @@ OIDCRedirectURI https://vesta.cac.cornell.edu/valid/redirect_uri
   Require valid-user
   OIDCUnAuthAction pass
 </Location>
+...
+
+</VirtualHost>
+```
+
+Create file /var/www/html/sso/index.html
+```
+<!DOCTYPE html>
+<html>
+   <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="refresh" content="0; url=/pegr" />
+    </head>
+    <body>
+       	<h1>Redirecting</h1>
+        <p>If not redirected, please click on <a href="/pegr">here</a></p>
+    </body>
+</html>
+
 ```
 
 6. install Java
@@ -102,8 +119,6 @@ OIDCRedirectURI https://vesta.cac.cornell.edu/valid/redirect_uri
 $ sudo dnf install -y java-11-openjdk
 
 ```
-
-
 
 7. install MariaDB
 ```
