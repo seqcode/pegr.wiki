@@ -28,6 +28,22 @@ $ sudo /usr/sbin/setsebool -P httpd_can_network_connect 1
 ```
 
 4. add SSL cert
+
+Get SSL cert through LetsEncrypt:
+* Install snap
+```
+$ sudo dnf install epel-release
+$ sudo dnf upgrade
+$ sudo yum install snapd
+$ sudo systemctl enable --now snapd.socket
+$ sudo ln -s /var/lib/snapd/snap /snap
+```
+* Install certbot
+```
+$ sudo snap install --classic certbot
+$ sudo ln -s /snap/bin/certbot /usr/bin/certbot
+```
+
 ```
 $ sudo dnf install mod_ssl
 ```
