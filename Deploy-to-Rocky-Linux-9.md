@@ -43,7 +43,6 @@ $ sudo ln -s /var/lib/snapd/snap /snap
 $ sudo snap install --classic certbot
 $ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 $ sudo dnf install mod_ssl
-$ sudo certbot certonly --apache
 ```
 Update /etc/httpd/conf.d/ssl.conf
 ```
@@ -66,9 +65,20 @@ SSLCertificateChainFile /etc/pki/tls/certs/xxx_interm.cer
 
 </VirtualHost>
 
+<VirtualHost *:80>
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
+</VirtualHost>
+```
+
+```
+$ sudo certbot certonly --apache
+```
+update the paths to the cert and key in /etc/httpd/conf.d/ssl.conf 
+
+```
+$ sudo systemctl restart https
 ```
 
 5. configure CILogon
