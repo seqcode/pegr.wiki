@@ -56,11 +56,6 @@ ProxyPass /pegr http://localhost:8081/pegr
 ProxyPassReverse /pegr http://localhost:8081/pegr
 
 RedirectMatch ^/$ /pegr/
-
-SSLCertificateFile /etc/pki/tls/certs/xxx.cer
-SSLCertificateKeyFile /etc/pki/tls/private/xxx.key
-SSLCertificateChainFile /etc/pki/tls/certs/xxx_interm.cer
-
 ...
 
 </VirtualHost>
@@ -75,7 +70,7 @@ RewriteRule ^(.*) https://%{HTTP_HOST}$1 [R,L]
 ```
 $ sudo certbot certonly --apache
 ```
-update the paths to the cert and key in /etc/httpd/conf.d/ssl.conf 
+update the paths to the cert and key in /etc/httpd/conf.d/ssl.conf, and restart https 
 
 ```
 $ sudo systemctl restart https
