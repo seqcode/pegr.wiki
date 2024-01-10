@@ -42,10 +42,8 @@ $ sudo ln -s /var/lib/snapd/snap /snap
 ```
 $ sudo snap install --classic certbot
 $ sudo ln -s /snap/bin/certbot /usr/bin/certbot
-```
-
-```
 $ sudo dnf install mod_ssl
+$ sudo certbot certonly --apache
 ```
 Update /etc/httpd/conf.d/ssl.conf
 ```
