@@ -1,6 +1,6 @@
 1. Set a FQDN (Fully Qualified Domain Name) 
 ```
-$ hostnamectl set-hostname vesta.cac.cornell.edu
+$ hostnamectl set-hostname <hostname>
 $ hostname
 ```
 
@@ -95,7 +95,7 @@ OIDCCryptoPassphrase "xxxxxxxxx"
 # For debugging/seeing session info. Can be removed for production:
 OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session
 
-OIDCRedirectURI https://vesta.cac.cornell.edu/valid/redirect_uri
+OIDCRedirectURI https://<hostname>/valid/redirect_uri
 
 <Location /valid>
   AuthType openid-connect
@@ -135,7 +135,7 @@ Create file /var/www/html/sso/index.html
 
 6. install Java
 ```
-$ sudo dnf install -y java-11-openjdk
+$ sudo dnf install -y java-21-openjdk-devel
 
 ```
 
@@ -193,6 +193,7 @@ And add the following
  SyslogIdentifier=pegr
  Type = simple
  SuccessExitStatus=143
+ Environment=SPRING_CONFIG_ADDITIONAL_LOCATION=/path/to/pegr-config.properties
  ExecStart = /usr/bin/java -Dserver.port=8081 -Dhttp.proxyPort=80 -Dgrails.env=prod -jar /usr/local/pegr/pegr.war
 [Install]
  WantedBy=multi-user.target
