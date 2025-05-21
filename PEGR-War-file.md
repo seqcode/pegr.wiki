@@ -2,28 +2,20 @@
 
 * Go to the **pegr** working directory on your local machine.
 
-* Remove any previous builds in your working directory.
+* Remove any previous builds in your working directory and Generate a new war file. 
 ```
-   grails clean
+   $ ./gradlew clean build
 ```
-* Generate a new war file. 
-```
-   grails war
-```
-
-
-
-
 
 :exclamation: Currently PEGR has been tested for:
 
-Grails 3.3.10
+Grails 6.2.3
 
-Groovy 2.7.14
+Groovy 3.0.21
 
-Java Zulu 8.36.0.1
+Java Zulu 21.0.6
 
-. The PEGR server  and *.war file is generated and tested on Mac OS and is deployed on CentOS 7.0
+. The PEGR server  and *.war file is generated and tested on Mac OS and is deployed on Rocky Linux  9
 
 
  
