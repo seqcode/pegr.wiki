@@ -199,10 +199,14 @@ And add the following
  WantedBy=multi-user.target
 
 ```
-Enable the pegr service
+Enable the pegr service so that it will automatically restart on system reboot.
 ```
 $ sudo systemctl daemon-reload
 $ sudo systemctl enable --now pegr.service
+```
+
+Check the status of pegr.
+```
 $ sudo systemctl status pegr.service
 ```
 
