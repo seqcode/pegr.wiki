@@ -6,7 +6,7 @@ Register your app at [https://cilogon.org/oauth2/register](https://cilogon.org/o
 
 Check "org.cilogon.userinfo" in the scopes section/.
 
-Take a note of the callback url that you submitted (e.g. https://thanos.vmhost.psu.edu/valid/redirect_uri). 
+Take a note of the callback url that you submitted (e.g. https://myhostname/valid/redirect_uri). 
 
 Record the client identifier and client Secret. 
 
@@ -53,7 +53,7 @@ OIDCCryptoPassphrase "XXXXXXXXXXXXXXXXXX"
 # For debugging/seeing session info. Can be removed for production:
 OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session
 
-OIDCRedirectURI https://thanos.vmhost.psu.edu/valid/redirect_uri
+OIDCRedirectURI https://myhostname/valid/redirect_uri
 
 <Location /valid>
   AuthType openid-connect
