@@ -22,3 +22,6 @@ Platform for Epigenomic and Genomic Research (PEGR) is a web service platform th
 
 * [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
 
+* [PEGR-Galaxy workflow](https://github.com/seqcode/pegr/wiki/PEGR-Galaxy-workflow)
+
+*
