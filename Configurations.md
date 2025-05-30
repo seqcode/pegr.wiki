@@ -1,4 +1,4 @@
-Users need to prepare a file named "pegr-config.properties" and Set the environment variable. 
+Users need to prepare a file named "pegr-config.properties" and set the environment variable. 
 
 ```
 $ export SPRING_CONFIG_ADDITIONAL_LOCATION=/PATH/TO/pegr-config.properties
