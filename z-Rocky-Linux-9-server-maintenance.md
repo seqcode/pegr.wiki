@@ -20,6 +20,8 @@ $ sudo systemctl restart pegr
 
 ### How to check that all systems came back online
 
+Go to pegr website, and check if everything is fine. On the server, you can check individual services
+
 ```
 $ sudo systemctl status pegr
 
@@ -29,10 +31,9 @@ $ sudo systemctl status mariadb
 
 ```
 
-Go to pegr website, and check everything is fine.
+### How is pegr.service configured?
 
-### How is systemctl status pegr configured?
-
+e.g. systemctl status/start/stop/restart)
 
 
 ### How to check the auto-sync between production and dev
@@ -47,3 +48,5 @@ Go to pegr website, and check everything is fine.
 
 
 ### Where is CILogon configuration details located?
+
+See details [here](https://github.com/seqcode/pegr/wiki/CI-Logon).
