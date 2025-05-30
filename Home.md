@@ -2,9 +2,9 @@ Platform for Epigenomic and Genomic Research (PEGR) is a web service platform th
 
 * [What is PEGR?](https://github.com/seqcode/pegr/wiki/What-is-PEGR%3F)
 
-* [Deployment](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9)
-
 * [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)
+
+* [Deployment](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9)
 
 * [CI Logon](https://github.com/seqcode/pegr/wiki/CI-Logon)
 
@@ -16,12 +16,12 @@ Platform for Epigenomic and Genomic Research (PEGR) is a web service platform th
 
 * [Sample submission form](https://github.com/seqcode/pegr/wiki/Sample-submission-form)
 
+* [Re-assign cohort to another project](https://github.com/seqcode/pegr/wiki/Re-assign-a-cohort-to-another-project)
+
 * [Kicking off analysis pipeline](https://github.com/seqcode/pegr/wiki/Kicking-off-analysis-pipeline)
 
 * [Analysis workflow tracking and quality control dashboard](https://github.com/seqcode/pegr/wiki/Analysis-workflow-tracking-and-quality-control-dashboard)
 
-* [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
-
 * [PEGR-Galaxy workflow](https://github.com/seqcode/pegr/wiki/PEGR-Galaxy-workflow)
 
-*
+* [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
