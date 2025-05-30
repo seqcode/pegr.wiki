@@ -4,13 +4,13 @@ $ hostnamectl set-hostname <hostname>
 $ hostname
 ```
 
-2. update the operation system
+2. Update the operation system
 ```
 $ sudo dnf update
 $ sudo reboot
 ```
 
-3. install Apache server
+3. Install Apache server
 ```
 $ sudo dnf install httpd
 $ sudo systemctl enable httpd
@@ -27,7 +27,7 @@ Allow Apache to make outbound connections
 $ sudo /usr/sbin/setsebool -P httpd_can_network_connect 1 
 ```
 
-4. add SSL cert
+4. Add SSL cert
 
 Get SSL cert through LetsEncrypt:
 * Install snap
@@ -76,7 +76,7 @@ update the paths to the cert and key in /etc/httpd/conf.d/ssl.conf, and restart 
 $ sudo systemctl restart https
 ```
 
-5. configure CILogon
+5. Configure CILogon
 ```
 $ dnf install mod_auth_openidc
 ```
@@ -133,13 +133,13 @@ Create file /var/www/html/sso/index.html
 
 ```
 
-6. install Java
+6. Install Java
 ```
 $ sudo dnf install -y java-21-openjdk-devel
 
 ```
 
-7. install MariaDB
+7. Install MariaDB
 ```
 $ sudo dnf install mariadb-server
 $ sudo systemctl start mariadb
@@ -170,7 +170,7 @@ Import the database, e.g. the startup databas from https://github.com/seqcode/pe
 $ mysql -u pegr -p pegr < pegr_timeStamp.sql
 ```
 
-8. deploy PEGR 
+8. Deploy PEGR 
 ```
 $ mkdir /usr/local/pegr
 $ mkdir /usr/local/pegr/files
