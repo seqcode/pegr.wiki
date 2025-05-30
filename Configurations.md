@@ -1,4 +1,10 @@
-Users need to prepare a file named "pegr-config.properties" and put it in the folder /usr/local/pegr. The file contains configurations for the PEGR application. Since there are some sensitive information, e.g. passwords, in the file, you need restrict access to the file. Once you make changes to the config file, you need to restart the tomcat or pegr service for it to take effect. 
+Users need to prepare a file named "pegr-config.properties" and Set the environment variable. 
+
+```
+$ export SPRING_CONFIG_ADDITIONAL_LOCATION=/PATH/TO/pegr-config.properties
+```
+
+The file contains configurations for the PEGR application. Since there are some sensitive information, e.g. passwords, in the file, you need restrict access to the file. Once you make changes to the config file, you need to restart the tomcat or pegr service for it to take effect. 
 
 A sample "pegr-config.properties" file is provided [here](https://github.com/seqcode/pegr/blob/master/sample_files/pegr-config.properties). 
 
