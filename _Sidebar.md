@@ -1,6 +1,10 @@
-[Deployment](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9)
+[Home](https://github.com/seqcode/pegr/wiki)
+
+[What is PEGR?](https://github.com/seqcode/pegr/wiki/What-is-PEGR%3F)
 
 [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)
+
+[Deployment](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9)
 
 [CI Logon](https://github.com/seqcode/pegr/wiki/CI-Logon)
 
@@ -12,10 +16,12 @@
 
 [Sample submission form](https://github.com/seqcode/pegr/wiki/Sample-submission-form)
 
+[Re-assign cohort to another project](https://github.com/seqcode/pegr/wiki/Re-assign-a-cohort-to-another-project)
+
 [Kicking off analysis pipeline](https://github.com/seqcode/pegr/wiki/Kicking-off-analysis-pipeline)
 
 [Analysis workflow tracking and quality control dashboard](https://github.com/seqcode/pegr/wiki/Analysis-workflow-tracking-and-quality-control-dashboard)
 
-[PEGR communication with NGS_preprocessing_scripts](https://github.com/seqcode/pegr/wiki/PEGR-communication-with-NGS-preprocessing-scripts)
+[PEGR-Galaxy workflow](https://github.com/seqcode/pegr/wiki/PEGR-Galaxy-workflow)
 
 [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
