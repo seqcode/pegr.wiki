@@ -20,7 +20,7 @@ $ sudo systemctl restart pegr
 
 ### How to check that all systems came back online
 
-Go to pegr website, and check if everything is fine. On the server, you can check individual services
+Go to pegr website, and check if everything is fine. On the server, you can check individual services including pegr, httpd and mariadb.
 
 ```
 $ sudo systemctl status pegr
@@ -33,7 +33,7 @@ $ sudo systemctl status mariadb
 
 ### How is pegr.service configured?
 
-e.g. systemctl status/start/stop/restart)
+See the Section 8 [here](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9). Once the pegr service is set up, you can run "systemctl status/start/stop/restart pegr".
 
 
 ### How to check the auto-sync between production and dev
