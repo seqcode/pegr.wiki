@@ -1,4 +1,4 @@
-[Deployment](https://github.com/seqcode/pegr/wiki/Deployment)
+[Deployment](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9)
 
 [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)
 
