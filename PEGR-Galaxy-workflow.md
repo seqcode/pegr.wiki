@@ -17,8 +17,8 @@ Workflow Id : The number right at the end of the url of the workflow in Galaxy. 
 
 **PEGR_API_KEY** = my_pegr_api_key
 
-**PEGR_URL** = https://hestia.cac.cornell.edu/pegr/api/stats
+**PEGR_URL** = https://myhost/pegr/api/stats
 
 **The API key will and PEGR URL will be used to create the address for POST request 
 
-https://hestia.cac.cornell.edu/pegr/api/stats?apiKey= my_pegr_api_key
+https://myhost/pegr/api/stats?apiKey= my_pegr_api_key
