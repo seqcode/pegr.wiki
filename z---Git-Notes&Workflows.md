@@ -1,4 +1,5 @@
-#### To update your branch with the new updated master while you are working on the old version (and you don’t want to re-do your changes after pulling the new one):
+**To update your branch with the new updated master while you are working on the old version (and you don’t want to re-do your changes after pulling the new one):**
+
 1. Make sure you are on your branch.
 
 2. Pull the new changes from master to your branch:
