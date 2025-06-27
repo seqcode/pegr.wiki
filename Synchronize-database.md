@@ -22,3 +22,5 @@ rsync -avz /path/to/files/ username@backup_server:/path/to/files
 ```
 5 1 * * * bash /path/to/sync.sh >> /path/to/sync.log 2>&1
 ```
+
+The above cron job will run the sync.sh script at 1:05 am every day.
