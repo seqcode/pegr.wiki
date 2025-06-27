@@ -53,7 +53,7 @@ OIDCCryptoPassphrase "XXXXXXXXXXXXXXXXXX"
 # For debugging/seeing session info. Can be removed for production:
 OIDCInfoHook iat access_token access_token_expires id_token userinfo refresh_token session
 
-OIDCRedirectURI https://<MYHOSTNAME>/valid/redirect_uri
+OIDCRedirectURI https://MYHOSTNAME/valid/redirect_uri
 
 <Location /valid>
   AuthType openid-connect
@@ -74,4 +74,4 @@ OIDCRedirectURI https://<MYHOSTNAME>/valid/redirect_uri
 
 ```
 
-Remember to replace the OIDCClientID, OIDCClientSecret, OIDCCryptoPassphrase, and <MYHOSTNAME>.
+Remember to replace the OIDCClientID, OIDCClientSecret, OIDCCryptoPassphrase, and MYHOSTNAME.
