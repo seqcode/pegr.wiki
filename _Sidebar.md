@@ -4,7 +4,7 @@
 
 [Configurations](https://github.com/seqcode/pegr/wiki/Configurations)
 
-[Deployment](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9)
+[Deployment](https://github.com/seqcode/pegr/wiki/Deployment)
 
 [CI Logon](https://github.com/seqcode/pegr/wiki/CI-Logon)
 
@@ -20,8 +20,14 @@
 
 [Kicking off analysis pipeline](https://github.com/seqcode/pegr/wiki/Kicking-off-analysis-pipeline)
 
+[PEGR communication with NGS preprocessing scripts](https://github.com/seqcode/pegr/wiki/PEGR-communication-with-NGS-preprocessing-scripts)
+
 [Analysis workflow tracking and quality control dashboard](https://github.com/seqcode/pegr/wiki/Analysis-workflow-tracking-and-quality-control-dashboard)
 
 [PEGR-Galaxy workflow](https://github.com/seqcode/pegr/wiki/PEGR-Galaxy-workflow)
 
 [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
+
+[Synchronize database](https://github.com/seqcode/pegr/wiki/Synchronize-database)
+
+[Server maintenance](https://github.com/seqcode/pegr/wiki/Server-maintenance)
