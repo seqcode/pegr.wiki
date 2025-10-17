@@ -170,7 +170,16 @@ Import the database, e.g. the startup databas from https://github.com/seqcode/pe
 $ mysql -u pegr -p pegr < pegr_timeStamp.sql
 ```
 
-8. Deploy PEGR 
+8. Get war file
+
+Users can download the war file from the latest release of PEGR at https://github.com/seqcode/pegr/releases. Or users can generate the war file from the code. Make sure Grails 6.2.3 has been installed. Download the code and in the root directory of code, run 
+
+```
+$ ./gradlew clean build
+```
+   The generated war file pegr-0.1.war can be found in folder build/libs/ and is ready to deploy.    
+
+9. Deploy PEGR 
 ```
 $ mkdir /usr/local/pegr
 $ mkdir /usr/local/pegr/files
