@@ -28,6 +28,8 @@
 
 [Sequencing reports](https://github.com/seqcode/pegr/wiki/Sequencing-Reports)
 
+[Modularized reports](https://github.com/seqcode/pegr/wiki/Modularized-Reports)
+
 [Synchronize database](https://github.com/seqcode/pegr/wiki/Synchronize-database)
 
 [Server maintenance](https://github.com/seqcode/pegr/wiki/Server-maintenance)
