@@ -33,7 +33,7 @@ $ sudo systemctl status mariadb
 
 ### How is pegr.service configured?
 
-See the Section 8 [here](https://github.com/seqcode/pegr/wiki/Deploy-to-Rocky-Linux-9). Once the pegr service is set up, it should start automatically on server reboot. Further, you can run systemctl commands to start, stop or check the status of pegr service.
+See [here](https://github.com/seqcode/pegr/wiki/Deployment). Once the pegr service is set up, it should start automatically on server reboot. Further, you can run systemctl commands to start, stop or check the status of pegr service.
 
 
 ### Where does the automatic database backup go? When does it activate?
