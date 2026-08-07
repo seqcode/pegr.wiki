@@ -24,17 +24,9 @@ sso.principle=OIDC_CLAIM_eppn
 
 # Install mod_auth_openidc on Apache HTTPD 2.x 
 
-1. Download cjose from https://github.com/OpenIDC/mod_auth_openidc/releases/download/v2.4.0/cjose-0.6.1.5-2.el7.x86_64.rpm and install
+   `$ sudo dnf install epel-release`
 
-   `$ sudo rpm -ivh cjose-0.6.1.5-2.el8.x86_64.rpm`
-
-2. Download hiredis from http://rpmfind.net/linux/remi/enterprise/8/remi/x86_64/hiredis-0.13.3-9.el8.remi.x86_64.rpm and install
-
-   `$ sudo rpm -ivh hiredis-0.13.3-9.el8.remi.x86_64.rpm`
-
-3. Download openidc mod from https://github.com/OpenIDC/mod_auth_openidc/releases/download/v2.4.14.2/mod_auth_openidc-2.4.14.2-1.el8.x86_64.rpm and install
-
-   `$ sudo rpm -ivh mod_auth_openidc-2.4.14.2-1.el8.x86_64.rpm`
+   `$ sudo dnf install mod_auth_openidc`
 
 # Update https configurations
 
