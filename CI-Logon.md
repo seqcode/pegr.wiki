@@ -24,9 +24,11 @@ sso.principle=OIDC_CLAIM_eppn
 
 # Install mod_auth_openidc on Apache HTTPD 2.x 
 
-   `$ sudo dnf install epel-release`
-
-   `$ sudo dnf install mod_auth_openidc`
+```
+$ sudo dnf install epel-release
+$ sudo dnf install mod_auth_openidc
+$ sudo systemctl restart httpd
+```
 
 # Update https configurations
 
